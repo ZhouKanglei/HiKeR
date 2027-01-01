@@ -1,0 +1,27 @@
+# Skill assessment on EgoExoLearn. Bank settings as in the configuration table of the supplement.
+general:
+  epochs: 1
+  seeds: [42, 43, 44]
+  bank: {top_k: 2, bottleneck: 64, rank: 16, inv_temp: 30, segments: 4, score: whitened, prompt_segments: 10}
+  task:
+    batch_size: 32
+    lr: 5.0e-4
+    adapter_lr_mult: 10
+    prompt_lr_mult: 10
+    margin: 1.0
+    pair_shared: true               # the two clips of a pair share the prompt and the adapter weights
+    train_head_after_stage1: false
+    stage_heads: false
+offline:
+  epochs: 2000
+  seeds: [0, 1, 2]
+  bank: {top_k: 1, bottleneck: 64, rank: 32, inv_temp: 10, segments: 4, score: whitened, prompt_segments: 1}
+  task:
+    batch_size: 128
+    lr: 1.0e-4
+    adapter_lr_mult: 1
+    prompt_lr_mult: 1
+    margin: 1.0
+    pair_shared: false
+    train_head_after_stage1: true
+    stage_heads: true               # frozen copy of the scorer after every stage, fused with the adapter weights

@@ -1,0 +1,24 @@
+# HiKeR settings of every task, copied from the configuration table of the supplement (M = 4 temporal segments).
+# score: whitened on EgoExoLearn, centered on EgoExo-Fitness. fusion: what the retrieval weights combine.
+offline:
+  skill:        {features: I3D, optimizer: Adam, lr: 1.0e-4, batch_size: 128, epochs: 2000, top_k: 1, bottleneck: 64, rank: 32, inv_temp: 10, score: whitened}
+  segmentation: {features: I3D, optimizer: Adam, lr: 5.0e-4, batch_size: 1, epochs: 150, top_k: 4, bottleneck: 64, rank: 32, inv_temp: 2000, score: whitened}
+  association:  {features: TimeSformer-B, optimizer: AdamW, lr: 1.0e-5, batch_size: 32, epochs: 5, top_k: 5, bottleneck: 64, rank: 32, inv_temp: 10, score: whitened}
+  planning:     {features: CLIP 5 fps, optimizer: SGD, lr: 1.0e-2, batch_size: 16, epochs: 40, top_k: 4, bottleneck: 64, rank: 32, inv_temp: 10, score: whitened}
+  anticipation: {features: CLIP 5 fps, optimizer: SGD, lr: 3.0e-3, batch_size: 128, epochs: 40, top_k: 4, bottleneck: 64, rank: 64, inv_temp: 100, score: whitened}
+  ac:           {features: CLIP ViT-B/32, optimizer: AdamW, lr: 5.0e-5, batch_size: 32, epochs: 200, top_k: 2, bottleneck: 64, rank: 16, inv_temp: 15, score: centered}
+  al:           {features: CLIP ViT-B/32, optimizer: AdamW, lr: 5.0e-5, batch_size: 32, epochs: 50, top_k: 2, bottleneck: 256, rank: 4, inv_temp: 15, score: centered}
+  cvsv:         {features: CLIP ViT-B/32, optimizer: AdamW, lr: 1.7e-5, batch_size: 128, epochs: 40, top_k: 2, bottleneck: 64, rank: 16, inv_temp: 60, score: centered, fusion: features}
+  gev:          {features: CLIP ViT-B/32, optimizer: AdamW, lr: 5.0e-5, batch_size: 128, epochs: 200, top_k: 2, bottleneck: 64, rank: 16, inv_temp: 60, score: centered, fusion: predictions}
+  cvsd:         {features: CLIP ViT-B/32, optimizer: AdamW, lr: 1.0e-4, batch_size: 128, epochs: 2000, top_k: 2, bottleneck: 128, rank: 32, inv_temp: 15, score: centered}
+general:
+  skill:        {features: I3D, optimizer: Adam, lr: 5.0e-4, batch_size: 32, epochs: 1, top_k: 2, bottleneck: 64, rank: 16, inv_temp: 30, score: whitened}
+  segmentation: {features: I3D, optimizer: Adam, lr: 5.0e-4, batch_size: 1, epochs: 1, top_k: 4, bottleneck: 64, rank: 32, inv_temp: 2000, score: whitened}
+  association:  {features: TimeSformer-B, optimizer: AdamW, lr: 1.0e-5, batch_size: 32, epochs: 1, top_k: 5, bottleneck: 64, rank: 32, inv_temp: 10, score: whitened}
+  planning:     {features: CLIP 5 fps, optimizer: SGD, lr: 3.0e-2, batch_size: 16, epochs: 1, top_k: 4, bottleneck: 64, rank: 32, inv_temp: 10, score: whitened}
+  anticipation: {features: CLIP 5 fps, optimizer: SGD, lr: 3.0e-3, batch_size: 32, epochs: 1, top_k: 4, bottleneck: 64, rank: 64, inv_temp: 100, score: whitened}
+  ac:           {features: CLIP ViT-B/32, optimizer: AdamW, lr: 5.0e-5, batch_size: 32, epochs: 1, top_k: 2, bottleneck: 64, rank: 16, inv_temp: 15, score: centered}
+  al:           {features: CLIP ViT-B/32, optimizer: AdamW, lr: 5.0e-5, batch_size: 32, epochs: 1, top_k: 2, bottleneck: 256, rank: 4, inv_temp: 15, score: centered}
+  cvsv:         {features: CLIP ViT-B/32, optimizer: AdamW, lr: 5.0e-5, batch_size: 128, epochs: 1, top_k: 2, bottleneck: 256, rank: 16, inv_temp: 15, score: centered, fusion: features}
+  gev:          {features: CLIP ViT-B/32, optimizer: AdamW, lr: 5.0e-5, batch_size: 128, epochs: 1, top_k: 2, bottleneck: 256, rank: 16, inv_temp: 60, score: centered, fusion: predictions}
+  cvsd:         {features: CLIP ViT-B/32, optimizer: AdamW, lr: 1.0e-4, batch_size: 128, epochs: 1, top_k: 2, bottleneck: {rn: 256, tl: 128}, rank: 32, inv_temp: 15, score: centered}
